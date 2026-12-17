@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO. Sadržaj stranice se menja u script.js (objekat SITE), ali ove meta tagove
+       treba ručno uskladiti ako se promeni naziv, telefon ili opis. -->
+  <title>Popova Šuma Kragujevac | Dimljena vešalica, roštilj, Stanovo</title>
+  <meta name="claude:search" content="Jednostranični sajt restorana, tradicionalne srpske kafane sa roštiljem. Prikazuje specijalitet dimljenu vešalicu, kratak jelovnik, galeriju fotografija, utiske gostiju, radno vreme sa indikatorom otvoreno/zatvoreno i kontakt. Tamna toplana paleta u boji žara, mobile-first. Slično sajtu lokalnog restorana ili kafane.">
+  <meta name="description" content="Tradicionalna šumadijska kafana u Stanovu, Kragujevac. Čuvena dimljena vešalica, seosko meso i kobasice sa roštilja, obilne porcije, umerene cene i besplatan parking. Tel. 034 202 996.">
+  <meta name="theme-color" content="#17110e">
+
+  <!-- Open Graph (izgled linka na društvenim mrežama i u porukama).
+       PROVERITI: kad sajt dobije domen, upisati punu adresu u og:url i og:image
+       (npr. https://www.primer.rs/images/hero.jpg) i dodati <link rel="canonical">. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta property="og:site_name" content="Popova Šuma">
+  <meta property="og:title" content="Popova Šuma, Kragujevac">
+  <meta property="og:description" content="Dimljena vešalica, roštilj i obilne porcije u Stanovu. Pon–sub 8:30–22:00. Tel. 034 202 996.">
+  <meta property="og:image" content="images/hero.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317110e'/%3E%3Cpath d='M26 40a6 6 0 0 0 6-6c0-3.5-1.2-5-2.4-7.5-2.6-5.3-.5-10 4.8-14.5 1.2 6 4.8 11.8 9.6 15.6 4.8 3.9 7.2 8.4 7.2 13.2a16.8 16.8 0 1 1-33.6 0c0-2.8 1-5.5 2.4-7.2A6 6 0 0 0 26 40z' fill='%23e0793d'/%3E%3C/svg%3E">
+
+  <!-- Fontovi (latin-ext podrška za č ć š ž đ). Bez interneta se koriste sistemski fontovi. -->
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap">
+
+  <link rel="preload" as="image" href="images/hero.jpg">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Ekran za učitavanje: stil je ovde u <head> da se prikaže odmah, pre ostalih fajlova. -->
+  <style>
+    html:not(.js) #preloader { display: none; }
+    html.is-loading { overflow: hidden; }
+    #preloader { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 22px;
+      background: radial-gradient(90% 60% at 50% 110%, rgba(194, 86, 38, .28), transparent 70%), #17110e; color: #efe4d3;
+      transition: opacity .55s ease, visibility .55s ease; }
+    #preloader.is-done { opacity: 0; visibility: hidden; }
+    .pl__logo { position: relative; width: 96px; height: 96px; display: grid; place-items: center; color: #e0793d; }
+    .pl__logo svg { width: 42px; height: 42px; animation: pl-flicker 1.8s ease-in-out infinite alternate; }
+    .pl__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(224, 121, 61, .2); border-top-color: #e0793d; animation: pl-spin 1s linear infinite; }
+    .pl__name { font-family: "Fraunces", "Iowan Old Style", Georgia, serif; font-size: 1.5rem; letter-spacing: .01em; margin: 0; }
+    .pl__sub { margin: -14px 0 0; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #bfae9b; }
+    @keyframes pl-spin { to { transform: rotate(360deg); } }
+    @keyframes pl-flicker { from { transform: scale(.94); opacity: .85; } to { transform: scale(1.04); opacity: 1; } }
+  </style>
+  <script>document.documentElement.classList.add("js", "is-loading");</script>
+  <!-- JSON-LD šema (Restaurant) se automatski popunjava iz SITE u script.js -->
+  <script type="application/ld+json" id="schema"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Ekran za učitavanje (skriva se u script.js kad je sve učitano) -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Učitavanje sajta">
+    <div class="pl__logo">
+      <span class="pl__ring" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    </div>
+    <p class="pl__name">Popova Šuma</p>
+    <p class="pl__sub">Kragujevac</p>
+  </div>
+
+  <div id="progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Preskoči na sadržaj</a>
+
+  <!-- ZAGLAVLJE -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" data-render="logo">Popova Šuma</a>
+      <nav class="nav" aria-label="Glavni meni">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          <span class="sr-only">Otvori meni</span>
+          <span class="burger" aria-hidden="true"><span></span></span>
+        </button>
+        <ul class="nav__list" id="nav-menu"></ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Sekcije se popunjavaju iz script.js. Ne upisivati tekst ovde. -->
+    <section class="hero" aria-labelledby="hero-title" data-render="hero"></section>
+    <section class="section section--cream" id="o-nama" aria-labelledby="o-nama-title" data-render="about"></section>
+    <section class="section section--dark" id="specijalitet" aria-labelledby="specijalitet-title" data-render="specialties"></section>
+    <section class="section section--cream section--menu" id="jelovnik" aria-labelledby="jelovnik-title" data-render="menu"></section>
+    <section class="section section--dark section--gallery" id="galerija" aria-labelledby="galerija-title" data-render="gallery"></section>
+    <section class="section section--sand" id="utisci" aria-labelledby="utisci-title" data-render="reviews"></section>
+    <section class="section section--cream" id="kontakt" aria-labelledby="kontakt-title" data-render="info"></section>
+
+    <noscript>
+      <div class="noscript">
+        <h1>Popova Šuma</h1>
+        <p>Dimljena vešalica i roštilj, Stanovo, Kragujevac.</p>
+        <p>Kraljevačkog bataljona 66, Kragujevac · <a href="tel:+38134202996">034 202 996</a></p>
+        <p>Ponedeljak–subota 8:30–22:00, nedelja zatvoreno.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer" data-render="footer"></footer>
+
+  <!-- Plutajuće dugme "Pozovi" (samo na telefonu) -->
+  <a class="call-fab" href="tel:+38134202996" data-render="fab">Pozovi</a>
+
+  <!-- Prozorčić sa brojem telefona (za računar / pregled gde tel: ne radi) -->
+  <dialog class="call-dialog" id="call-dialog" aria-labelledby="call-title">
+    <h2 id="call-title">Pozovite nas</h2>
+    <p class="call__number" aria-live="polite"></p>
+    <p class="call__hint">Pozovite sa telefona ili kopirajte broj.</p>
+    <div class="call__actions">
+      <a class="btn btn--ember call__link" href="#" data-native>Pozovi</a>
+      <button class="btn btn--dark call__copy" type="button">Kopiraj broj</button>
+      <button class="btn call__close" type="button">Zatvori</button>
+    </div>
+  </dialog>
+
+  <!-- Lightbox za galeriju -->
+  <dialog class="lightbox" id="lightbox" aria-label="Uvećana fotografija">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" src="data:," alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__close" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Prethodna fotografija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Sledeća fotografija"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </dialog>
+</body>
+</html>
