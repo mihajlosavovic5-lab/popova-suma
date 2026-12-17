@@ -622,6 +622,15 @@ function renderSchema() {
    PONAŠANJE (meni, lightbox, animacije, plutajuće dugme)
    ===================================================================== */
 function initNav() {
+  // Klik na logo u zaglavlju osvežava sajt (stranica se ponovo učita i počinje od vrha).
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.logo");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    try { history.scrollRestoration = "manual"; } catch (err) { /* stariji pregledač: ostaje podrazumevano */ }
+    window.scrollTo(0, 0);
+    location.reload();
+  });
   const toggle = $(".nav__toggle");
   const menu = $("#nav-menu");
   const setOpen = (open) => {
