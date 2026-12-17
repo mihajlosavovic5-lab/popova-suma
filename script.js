@@ -365,6 +365,7 @@ function renderHeader() {
 function renderHero() {
   const h = SITE.hero;
   $("[data-render='hero']").innerHTML = `
+    <div class="hero__fade" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__copy reveal">
         <p class="kicker kicker--light">${esc(SITE.kicker)}</p>
