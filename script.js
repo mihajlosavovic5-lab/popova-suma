@@ -212,7 +212,6 @@ const SITE = {
       { meta: "Večera", text: "Usluga, hrana i atmosfera za čistu desetku. Cene odlične, a gost planira da se vrati." },
     ],
     source: "Iz Google recenzija",
-    note: "Sažeci Google recenzija gostiju, prepričani bez imena.",
   },
 
   /* ---------------- INFORMACIJE ---------------- */
@@ -501,7 +500,6 @@ function renderReviews() {
             </li>`).join("")}
         </ul>
       </div>
-      <p class="reviews__note">${esc(r.note)}</p>
     </div>`;
 }
 
