@@ -150,7 +150,6 @@ const SITE = {
     kicker: "Jelovnik",
     title: "Kratko, jasno i dobro",
     intro: "Ne nudimo dugačak jelovnik. Dolazi se zbog mesa iz dima, a uz njega idu hleb, prilozi i salata.",
-    note: "Za cene i dnevnu ponudu pozovite nas.",
     categories: [
       {
         title: "Sa roštilja",
@@ -459,7 +458,6 @@ function renderMenu() {
               </section>`;
           }).join("")}
         </div>
-        <p class="menu-card__note">${esc(m.note)} <a href="tel:${SITE.phone.tel}">${esc(SITE.phone.display)}</a></p>
       </div>
     </div>`;
 }
