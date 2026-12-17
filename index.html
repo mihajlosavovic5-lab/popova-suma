@@ -30,14 +30,40 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;600;700&display=swap">
 
   <link rel="preload" as="image" href="images/hero.jpg">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Ekran za učitavanje: stil je ovde u <head> da se prikaže odmah, pre ostalih fajlova. -->
+  <style>
+    html:not(.js) #preloader { display: none; }
+    html.is-loading { overflow: hidden; }
+    #preloader { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 22px;
+      background: radial-gradient(90% 60% at 50% 110%, rgba(194, 86, 38, .28), transparent 70%), #17110e; color: #efe4d3;
+      transition: opacity .55s ease, visibility .55s ease; }
+    #preloader.is-done { opacity: 0; visibility: hidden; }
+    .pl__logo { position: relative; width: 96px; height: 96px; display: grid; place-items: center; color: #e0793d; }
+    .pl__logo svg { width: 42px; height: 42px; animation: pl-flicker 1.8s ease-in-out infinite alternate; }
+    .pl__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(224, 121, 61, .2); border-top-color: #e0793d; animation: pl-spin 1s linear infinite; }
+    .pl__name { font-family: "Fraunces", "Iowan Old Style", Georgia, serif; font-size: 1.5rem; letter-spacing: .01em; margin: 0; }
+    .pl__sub { margin: -14px 0 0; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #bfae9b; }
+    @keyframes pl-spin { to { transform: rotate(360deg); } }
+    @keyframes pl-flicker { from { transform: scale(.94); opacity: .85; } to { transform: scale(1.04); opacity: 1; } }
+  </style>
+  <script>document.documentElement.classList.add("js", "is-loading");</script>
   <!-- JSON-LD šema (Restaurant) se automatski popunjava iz SITE u script.js -->
   <script type="application/ld+json" id="schema"></script>
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
+  <!-- Ekran za učitavanje (skriva se u script.js kad je sve učitano) -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Učitavanje sajta">
+    <div class="pl__logo">
+      <span class="pl__ring" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    </div>
+    <p class="pl__name">Popova Šuma</p>
+    <p class="pl__sub">Kragujevac</p>
+  </div>
+
   <div id="progress" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main">Preskoči na sadržaj</a>

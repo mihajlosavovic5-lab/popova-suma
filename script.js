@@ -818,6 +818,42 @@ function initCall() {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 }
 
+/* ---------- Ekran za učitavanje ----------
+   Pokriva stranicu dok se ne učitaju fontovi, SVE slike i mapa, pa se sajt pojavi odjednom,
+   a ne element po element. Najduže čeka MAX_WAIT ms, da ne ostane zaglavljen. */
+const PRELOAD = { MIN_SHOW: 450, MAX_WAIT: 6000, FONT_WAIT: 2500, MAP_WAIT: 4500 };
+
+function whenAssetsReady() {
+  // slike niže na stranici imaju loading="lazy" i ne učitavaju se dok je ekran preko stranice, pa se na njih ne čeka
+  const imgs = $$("img:not([loading='lazy'])").filter((i) => !i.closest("dialog")).map((img) => new Promise((res) => {
+    if (img.complete) return res();
+    img.addEventListener("load", res, { once: true });
+    img.addEventListener("error", res, { once: true });
+  }));
+  // mapa (iframe) se učitava odmah, pa je spremna kad stigneš do dna; najduže se čeka MAP_WAIT ms
+  const maps = $$("iframe").map((f) => new Promise((res) => {
+    f.addEventListener("load", res, { once: true });
+    setTimeout(res, PRELOAD.MAP_WAIT);
+  }));
+  const fonts = Promise.race([
+    (document.fonts && document.fonts.ready) || Promise.resolve(),
+    new Promise((r) => setTimeout(r, PRELOAD.FONT_WAIT)),
+  ]);
+  return Promise.all([...imgs, ...maps, fonts]);
+}
+
+function hidePreloader(startedAt) {
+  const pl = $("#preloader");
+  const finish = () => {
+    document.documentElement.classList.remove("is-loading");
+    if (!pl) return;
+    pl.classList.add("is-done");
+    setTimeout(() => pl.remove(), 700);
+  };
+  const wait = Math.max(0, PRELOAD.MIN_SHOW - (performance.now() - startedAt));
+  setTimeout(finish, wait);
+}
+
 /* ---------- Pokretanje ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
@@ -839,4 +875,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initFab();
   initCall();
+
+  // sve je ispisano; sačekaj slike i fontove pa otkrij stranicu odjednom
+  const t0 = performance.now();
+  Promise.race([whenAssetsReady(), new Promise((r) => setTimeout(r, PRELOAD.MAX_WAIT))]).then(() => hidePreloader(t0));
 });
