@@ -606,3 +606,20 @@ main:focus { outline: none; }
   .hero__media { transform: none !important; will-change: auto; }
   #progress { transition: none; }
 }
+
+/* ---------- Dugmad: blago uzdizanje pri prelasku mišem ----------
+   Svako dugme se lagano podigne i dobije mekšu, dublju senku, kao da čeka da ga neko pritisne.
+   Samo na uređajima sa mišem (na dodir nema "hover"), i isključeno uz "smanjeno kretanje". */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn, .call-fab, .nav__toggle, .socials a, .lightbox__btn {
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), translate .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, background-color .2s, border-color .2s, color .2s;
+  }
+  .btn:hover, .call-fab.is-visible:hover, .nav__toggle:hover, .socials a:hover { transform: translateY(-4px); }
+  .btn:active, .call-fab:active, .nav__toggle:active, .socials a:active { transform: translateY(-1px); transition-duration: .1s; }
+  .lightbox__btn:hover { translate: 0 -3px; }
+
+  .btn--ember:hover, .call-fab.is-visible:hover { box-shadow: 0 18px 30px -10px rgba(194, 86, 38, 0.75); }
+  .btn--ghost:hover, .btn--dark:hover { box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.6); }
+  .nav__toggle:hover, .socials a:hover, .lightbox__btn:hover { box-shadow: 0 12px 20px -10px rgba(0, 0, 0, 0.6); }
+  .score .btn:hover, .btn:not(.btn--ember):not(.btn--ghost):not(.btn--dark):hover { box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.5); }
+}
