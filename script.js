@@ -360,8 +360,7 @@ function renderHeader() {
     <span class="logo__text"><span class="logo__name">${esc(SITE.shortName)}</span><span class="logo__sub">${esc(SITE.address.city)}</span></span>`;
   $("[data-render='logo']").setAttribute("aria-label", `${SITE.name}, na vrh stranice`);
   $("#nav-menu").innerHTML =
-    SITE.nav.map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join("") +
-    `<li class="nav__call"><a class="btn btn--ember btn--sm" href="tel:${SITE.phone.tel}">${icon("phone")} ${esc(SITE.phone.display)}</a></li>`;
+    SITE.nav.map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join("");
 }
 
 function renderHero() {

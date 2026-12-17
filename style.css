@@ -144,8 +144,6 @@ main:focus { outline: none; }
   font-family: var(--font-display); font-size: 1.35rem; border-bottom: 1px solid var(--line-dark);
 }
 .nav__list a:not(.btn):hover { color: var(--ember); }
-.nav__call { margin-top: 16px; }
-.nav__call .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
 
 @media (min-width: 960px) {
   :root { --header-h: 76px; }
@@ -160,8 +158,9 @@ main:focus { outline: none; }
     color: var(--on-dark-soft); border-radius: 8px;
   }
   .nav__list a:not(.btn):hover { color: var(--on-dark); background: rgba(239, 228, 211, 0.06); }
-  .nav__call { margin: 0 0 0 10px; }
-  .nav__call .btn { width: auto; min-height: 42px; font-size: 0.95rem; }
+  /* isti razmak (28px) između svih stavki menija: 4px razmak + po 12px unutrašnjeg razmaka linka.
+     Negativna margina poravnava tekst poslednje stavke sa desnom ivicom sadržaja (kao što je logo poravnat levo). */
+  .nav__list { margin-right: -12px; }
 }
 
 /* ---------- Hero ---------- */
