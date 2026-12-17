@@ -241,8 +241,8 @@ main:focus { outline: none; }
   .hero { min-height: calc(100vh - var(--header-h)); display: flex; align-items: center; }
   .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 56px; }
   .hero__img { aspect-ratio: 3 / 4; }
-  /* tekst levo od slike: poravnat uz vrh slike (ne centriran), pa je ceo blok visoko i vidi se bez skrolovanja */
-  .hero__copy { align-self: start; }
+  /* tekst levo od slike: uz vrh slike i još podignut iznad njega (blok je skoro visok koliko slika, pa samo poravnanje ne menja mnogo) */
+  .hero__copy { align-self: start; position: relative; top: calc(-1 * clamp(30px, 8vh, 90px)); }
   .hero__media { transform: translate3d(0, var(--py, 0px), 0) rotate(1.2deg); }
 }
 
