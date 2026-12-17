@@ -532,10 +532,6 @@ main:focus { outline: none; }
 .call__close { background: transparent; border-color: var(--line); color: var(--ink); }
 .call__close:hover { background: #efe3d1; }
 
-/* Ekran za učitavanje: osnovni stil je u <head> (index.html) da se vidi odmah.
-   Za korisnike sa smanjenim kretanjem krug kruži sporije umesto da stoji. */
-@media (prefers-reduced-motion: reduce) { .pl__ring { animation: pl-spin 2.6s linear infinite !important; } }
-
 /* =====================================================================
    SUPTILNI EFEKTI (pojavljivanje, hover, traka napretka, aktivni meni)
    Svi se isključuju kad je uključeno "smanjeno kretanje" (vidi blok ispod).

@@ -18,8 +18,8 @@ Ako fajl ne postoji, umesto slike stoji placeholder. Preporuka: JPG, širina 120
 | `hero.jpg` | Početni ekran (uspravna, 3:4) |
 | `vesalica-1.jpg` | Galerija, velika slika (2×2) |
 | `vesalica-2.jpg` | Sekcija „Specijalitet“ |
-| `hrana-1.jpg` | Galerija, široka slika (zauzima dve kolone) |
-| `spoljasnjost.jpg`, `prilozi-1.jpg`, `vesalica-3.jpg`, `vesalica-5.jpg`, `vesalica-presek.jpg`, `salata.jpg` | Galerija |
+| `hrana-1.jpg`, `salata.jpg` | Galerija, široke slike (zauzimaju dve kolone) |
+| `prilozi-1.jpg`, `vesalica-3.jpg`, `vesalica-5.jpg`, `vesalica-presek.jpg` | Galerija |
 
 Nova slika sa istim imenom fajla zameni staru, bez izmena u kodu. Slika u galeriji dodaje se kao stavka u `SITE.gallery.items`.
 PROVERITI: sve fotografije su od gostiju (Google Maps). Pre javnog objavljivanja zameniti slikama vlasnika.

@@ -96,8 +96,7 @@ const SITE = {
 
   /* ---------------- HERO ---------------- */
   hero: {
-    // PROVERITI: poreklo ove fotografije (da li je iz lokala i da li sme da se koristi)
-    image: "images/hero.jpg",
+    image: "images/hero.jpg", // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
     imageAlt: "Tanjir sa debelim, sjajnim komadima dimljenog mesa sa roštilja",
     badge: "Specijalitet kuće: dimljena vešalica",
   },
@@ -108,15 +107,14 @@ const SITE = {
     kicker: "O nama",
     title: "Kafana kakva se pamti",
     paragraphs: [
-      "Popova Šuma je kafana na stari šumadijski način: jednostavan prostor od kamena i drveta, roštilj u srcu kuhinje i narodna muzika u pozadini. Nalazimo se u Stanovu, na izlazu iz Kragujevca ka Kraljevu, pa se lako svraća i kolima.",
-      // PROVERITI: "godinama" (gosti pominju da je kafana decenijama poznata po ovom jelu)
-      "Gosti nas godinama pamte po jednom jelu, a to je dimljena vešalica. Uz nju služimo seosko meso i kobasice, toplu lepinju, pomfrit i salate. Jelovnik je kratak, a ono što stigne na sto spremljeno je kako treba.",
+      "Popova Šuma je kafana u Stanovu u Kragujevcu, poznata po roštilju i dimljenoj vešalici. Prostor je jednostavan, uz narodnu muziku u pozadini.",
+      "Gosti je hvale pre svega zbog dimljene vešalice. Uz nju služimo seosko meso i kobasice, uz lepinju, pomfrit i salate. Jelovnik je kratak, a ono što stigne na sto spremljeno je kako treba.",
       "Porcije su obilne, cene umerene, a usluga brza i ljubazna. Rezervacija obično nije potrebna, a parking je besplatan i ima ga dovoljno.",
     ],
     highlights: [
       { icon: "flame", title: "Dimljena vešalica", text: "Jelo po kome nas znaju" },
       { icon: "utensils", title: "Obilne porcije", text: "Niko ne ostaje gladan" },
-      { icon: "wallet", title: "Povoljno", text: "Umerene cene, pošten tanjir" },
+      { icon: "wallet", title: "Umerene cene", text: "Oko 1.000–3.000 RSD po osobi" },
       { icon: "parking", title: "Besplatan parking", text: "Mnogo mesta, i na ulici" },
     ],
   },
@@ -130,15 +128,15 @@ const SITE = {
       name: "Dimljena vešalica",
       label: "Specijalitet kuće",
       // PROVERITI: način pripreme (dimljenje/pečenje) i šta ide uz porciju
-      desc: "Jelo po kome se Popova Šuma pamti. Debeli, sočni komadi dimljene vešalice sa roštilja, uz toplu lepinju, pomfrit i salatu. Gosti kažu da je nigde ne spremaju ovako.",
-      image: "images/vesalica-2.jpg",
+      desc: "Jelo po kome se Popova Šuma pamti. Debeli, sočni komadi dimljene vešalice sa roštilja, uz lepinju, pomfrit i salatu. Gosti kažu da je nigde ne spremaju ovako.",
+      image: "images/vesalica-2.jpg", // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
       imageAlt: "Dimljena vešalica na belom tanjiru, uz salate i lepinju na drvenom stolu",
     },
     others: [
-      // PROVERITI: opis seoskog mesa (gost navodi da je dimljeno)
-      { name: "Seosko meso", icon: "flame", desc: "Domaće, dimljeno meso za one koji vole pravi ukus sela.", show: true },
+      // PROVERITI: opis seoskog mesa (gost navodi da je dimljeno; dok se ne potvrdi, piše samo "sa roštilja")
+      { name: "Seosko meso", icon: "flame", desc: "Seosko meso sa roštilja.", show: true },
       // PROVERITI: vrsta kobasica
-      { name: "Kobasice", icon: "flame", desc: "Dimljene kobasice sa roštilja, sočne i dobro začinjene.", show: true },
+      { name: "Kobasice", icon: "flame", desc: "Kobasice sa roštilja.", show: true },
       // PROVERITI: da li je "Slonovo uho" stalno na meniju. Ako jeste, promeni show u true.
       { name: "Slonovo uho", icon: "utensils", desc: "Velika pohovana šnicla, za ozbiljnu glad.", show: false },
     ],
@@ -158,24 +156,23 @@ const SITE = {
         title: "Sa roštilja",
         items: [
           { name: "Dimljena vešalica", desc: "Specijalitet kuće", price: "", show: true },
-          { name: "Seosko meso", desc: "Dimljeno, domaće", price: "", show: true },          // PROVERITI
-          { name: "Kobasice", desc: "Dimljene, sa roštilja", price: "", show: true },       // PROVERITI
+          { name: "Seosko meso", desc: "Sa roštilja", price: "", show: true },               // PROVERITI: da li je dimljeno
+          { name: "Kobasice", desc: "Sa roštilja", price: "", show: true },                  // PROVERITI: vrsta kobasica
           { name: "Slonovo uho", desc: "Velika pohovana šnicla", price: "", show: false },  // PROVERITI: potvrda
         ],
       },
       {
         title: "Hleb i prilozi",
         items: [
-          { name: "Lepinja / pogača", desc: "Topla, uz svako meso", price: "", show: true },
+          { name: "Lepinja / pogača", desc: "Uz meso", price: "", show: true },
           { name: "Pomfrit", desc: "", price: "", show: true },
         ],
       },
       {
         title: "Salate",
         items: [
+          // PROVERITI: koje još salate se služe (na fotografijama gostiju vidi se i šopska)
           { name: "Kupus salata", desc: "", price: "", show: true },
-          // PROVERITI: koje salate se služe (na fotografijama gostiju vidi se i šopska)
-          { name: "Sezonske salate", desc: "Pitajte konobara za današnju ponudu", price: "", show: true },
         ],
       },
     ],
@@ -190,32 +187,33 @@ const SITE = {
     title: "Za stolom kod nas",
     items: [
       // wide: true = široka slika (zauzima dve kolone). pos = isečak slike (npr. "35% 50%").
-      { src: "images/vesalica-1.jpg", alt: "Dimljena vešalica izbliza, sjajna zapečena korica", feature: true },
-      { src: "images/spoljasnjost.jpg", alt: "Ulaz u kafanu uveče, kamena fasada i drvena nadstrešnica", pos: "35% 50%" },
-      { src: "images/prilozi-1.jpg", alt: "Ukiseljeno povrće (karfiol, šargarepa i paprike) i činije salate na stolu" },
-      { src: "images/vesalica-5.jpg", alt: "Tri komada dimljene vešalice na tanjiru uz flašu kole" },
-      { src: "images/hrana-1.jpg", alt: "Postavljen sto: vešalica, pomfrit, kupus salata, lepinja u korpi i kola", wide: true },
-      { src: "images/vesalica-presek.jpg", alt: "Presek dimljene vešalice, sočno meso iznutra" },
-      { src: "images/vesalica-3.jpg", alt: "Tri komada vešalice na tanjiru, pored činije pomfrita i salate" },
-      { src: "images/salata.jpg", alt: "Salata od paradajza i krastavca sa rendanim sirom" },
+      { src: "images/vesalica-1.jpg", alt: "Dimljena vešalica izbliza, sjajna zapečena korica", feature: true }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/prilozi-1.jpg", alt: "Ukiseljeno povrće (karfiol, šargarepa i paprike) i činije salate na stolu" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/vesalica-5.jpg", alt: "Tri komada dimljene vešalice na tanjiru uz flašu kole" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/hrana-1.jpg", alt: "Postavljen sto: vešalica, pomfrit, kupus salata, lepinja u korpi i kola", wide: true }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/vesalica-presek.jpg", alt: "Presek dimljene vešalice, sočno meso iznutra" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/vesalica-3.jpg", alt: "Tri komada vešalice na tanjiru, pored činije pomfrita i salate" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+      { src: "images/salata.jpg", alt: "Salata od paradajza i krastavca sa rendanim sirom", wide: true }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
     ],
   },
 
   /* ---------------- UTISCI GOSTIJU ----------------
      Ovo su SAŽECI recenzija sopstvenim rečima, a ne doslovni citati.
-     PROVERITI: vlasnik treba da potvrdi da se imena i sažeci mogu prikazati. */
+    Bez imena gostiju: kartice su kratki anonimni sažeci (label = uz koju priliku, npr. "Ručak").
+     PROVERITI: vlasnik treba da potvrdi da se sažeci mogu prikazati. */
   reviews: {
     kicker: "Utisci gostiju",
     title: "Šta kažu oni koji su probali",
     themesTitle: "Gosti najčešće hvale",
     themes: ["Dimljenu vešalicu", "Obilne porcije", "Umerene cene", "Brzu i ljubaznu uslugu", "Besplatan parking", "Bez čekanja na sto"],
     items: [
-      { name: "Mladen S.", meta: "Ručak", text: "Sveža i sočna dimljena vešalica, bogata porcija sa dve salate i lepinjom, ljubazna konobarica i čist prostor." },
-      { name: "Marko M.", meta: "Google recenzija", text: "Za nešto sasvim drugačije, ovo je pravo mesto, jer vešalicu ovako niko drugi ne sprema. Cene su umerene." },
-      { name: "Miloš N.", meta: "Ručak", text: "Po njegovom mišljenju najbolja dimljena vešalica u Šumadiji. Uz nju i seosko meso i kobasice, a cene razumne." },
-      { name: "Lazar T.", meta: "Večera", text: "Usluga, hrana i atmosfera za čistu desetku. Cene odlične, a planira da se vrati." },
+      { meta: "Ručak", text: "Sveža i sočna dimljena vešalica, bogata porcija sa dve salate i lepinjom, ljubazna konobarica i čist prostor." },
+      { meta: "", text: "Za nešto sasvim drugačije, ovo je pravo mesto, jer vešalicu ovako niko drugi ne sprema. Cene su umerene." },
+      { meta: "Ručak", text: "Najbolja dimljena vešalica u Šumadiji, po mišljenju gosta. Uz nju i seosko meso i kobasice, a cene razumne." },
+      { meta: "Večera", text: "Usluga, hrana i atmosfera za čistu desetku. Cene odlične, a gost planira da se vrati." },
     ],
-    note: "Sažeci Google recenzija gostiju.",
+    source: "Iz Google recenzija",
+    note: "Sažeci Google recenzija gostiju, prepričani bez imena.",
   },
 
   /* ---------------- INFORMACIJE ---------------- */
@@ -226,8 +224,6 @@ const SITE = {
       { icon: "parking", title: "Parking", text: "Besplatan, mnogo mesta na parkingu i uz ulicu." },
       // PROVERITI: da li primaju rezervacije za veća društva
       { icon: "calendar", title: "Rezervacije", text: "Nisu obavezne. Za veća društva pozovite unapred." },
-      // PROVERITI: Google navodi "Separe". Ako nije tačno, obriši ovaj red.
-      { icon: "users", title: "Za društvo", text: "Separei i odvojeni deo za veće društvo." },
       { icon: "wallet", title: "Cene", text: "Oko 1.000–3.000 RSD po osobi." },
     ],
     // PROVERITI: dostava/pakovanje za poneti, plaćanje karticama, bašta, proslave. Nije potvrđeno, pa se ne prikazuje.
@@ -294,7 +290,7 @@ const sectionHead = (kicker, title, id, extra = "") => `
 /* Slika sa placeholder-om: ako fajl ne postoji (onerror), prikazuje se placeholder. */
 const imgBox = (src, alt, cls = "", eager = false, pos = "") => `
   <div class="img-box ${cls} ${src ? "" : "is-missing"}" data-img>
-    ${src ? `<img src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high" ' : ""}decoding="async" ${pos ? `style="object-position:${esc(pos)}"` : ""} onerror="this.parentNode.classList.add('is-missing')">` : ""}
+    ${src ? `<img src="${esc(src)}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high" ' : 'loading="lazy" '}decoding="async" ${pos ? `style="object-position:${esc(pos)}"` : ""} onerror="this.parentNode.classList.add('is-missing')">` : ""}
     <div class="ph" aria-hidden="true">${icon("camera")}<span>Fotografija uskoro</span></div>
   </div>`;
 
@@ -504,7 +500,7 @@ function renderReviews() {
             <li class="review reveal">
               ${stars()}<span class="sr-only">Ocena 5 od 5.</span>
               <p class="review__text">${esc(it.text)}</p>
-              <p class="review__who"><strong>${esc(it.name)}</strong> · ${esc(it.meta)}</p>
+              <p class="review__who"><strong>${esc(r.source)}</strong>${it.meta ? ` · ${esc(it.meta)}` : ""}</p>
             </li>`).join("")}
         </ul>
       </div>
@@ -822,41 +818,6 @@ function initCall() {
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 }
 
-/* ---------- Ekran za učitavanje ----------
-   Pokriva stranicu dok se ne učitaju fontovi, SVE slike i mapa, pa se sajt pojavi odjednom,
-   a ne element po element. Najduže čeka MAX_WAIT ms, da ne ostane zaglavljen. */
-const PRELOAD = { MIN_SHOW: 450, MAX_WAIT: 6000, FONT_WAIT: 2500, MAP_WAIT: 4500 };
-
-function whenAssetsReady() {
-  const imgs = $$("img").map((img) => new Promise((res) => {
-    if (img.complete) return res();
-    img.addEventListener("load", res, { once: true });
-    img.addEventListener("error", res, { once: true });
-  }));
-  // mapa (iframe) se učitava odmah, pa je spremna kad stigneš do dna; najduže se čeka MAP_WAIT ms
-  const maps = $$("iframe").map((f) => new Promise((res) => {
-    f.addEventListener("load", res, { once: true });
-    setTimeout(res, PRELOAD.MAP_WAIT);
-  }));
-  const fonts = Promise.race([
-    (document.fonts && document.fonts.ready) || Promise.resolve(),
-    new Promise((r) => setTimeout(r, PRELOAD.FONT_WAIT)),
-  ]);
-  return Promise.all([...imgs, ...maps, fonts]);
-}
-
-function hidePreloader(startedAt) {
-  const pl = $("#preloader");
-  const finish = () => {
-    document.documentElement.classList.remove("is-loading");
-    if (!pl) return;
-    pl.classList.add("is-done");
-    setTimeout(() => pl.remove(), 700);
-  };
-  const wait = Math.max(0, PRELOAD.MIN_SHOW - (performance.now() - startedAt));
-  setTimeout(finish, wait);
-}
-
 /* ---------- Pokretanje ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
@@ -878,8 +839,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initFab();
   initCall();
-
-  // sve je ispisano; sačekaj slike i fontove pa otkrij stranicu odjednom
-  const t0 = performance.now();
-  Promise.race([whenAssetsReady(), new Promise((r) => setTimeout(r, PRELOAD.MAX_WAIT))]).then(() => hidePreloader(t0));
 });
